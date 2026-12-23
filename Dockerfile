@@ -18,14 +18,15 @@ COPY bots ./bots
 COPY workers ./workers
 COPY assets ./assets
 
+ENV PORT=10000
+ENV U2NETP_MODEL=/app/models/u2netp.onnx
+
 RUN node --check hub.mjs \
   && for f in bots/*.mjs; do node --check "$f"; done \
   && python3 -m py_compile workers/bg_worker.py workers/tts_worker.py \
   && python3 workers/bg_worker.py sticker_bg_outline assets/sticker_avatar.png /tmp/test.webp \
   && rm -f /tmp/test.webp
 
-ENV PORT=10000
-ENV U2NETP_MODEL=/app/models/u2netp.onnx
 EXPOSE 10000
 
 CMD ["node", "hub.mjs"]
