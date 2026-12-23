@@ -1,0 +1,9 @@
+{
+  "name": "all-bots-hub",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Unified Always-Awake 24/7 Render Hub hosting all 6 Telegram bots in one single Node.js process",
+  "scripts": {
+    "start": "node hub.mjs"
+  }
+}
